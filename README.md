@@ -53,12 +53,12 @@
 
 ```text
 .
-├── index.html                           # GitHub Pages 默认入口（V1.2，内嵌 Tone.js，离线/单文件均可直接发声）
-├── aether_rhythm_synth_drum_matrix.html # 兼容旧文件名的独立单文件版（与 index.html 同步）
-├── icon.svg                             # 应用矢量图标
-├── manifest.webmanifest                 # PWA 清单配置
-├── LICENSE                              # MIT 开源协议
-└── README.md                            # 项目说明文档
+├── index.html            # GitHub Pages 默认入口（V1.2，内嵌 Tone.js，离线/单文件均可直接发声）
+├── fingersynth.html      # 独立单文件版（与 index.html 同步，可直接发给手机打开）
+├── icon.svg              # 应用矢量图标
+├── manifest.webmanifest  # PWA 清单配置
+├── LICENSE               # MIT 开源协议
+└── README.md             # 项目说明文档
 ```
 
 ---
