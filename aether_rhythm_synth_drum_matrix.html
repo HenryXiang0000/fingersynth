@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AETHER // Rhythm Synth & Drum Matrix</title>
+  <meta name="theme-color" content="#05050a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="指尖电音" />
+  <title>指尖电音 · FingerSynth — 手机触屏和弦与鼓组乐器</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <!-- Bundled Tone.js v14.8.49 (100% self-contained for offline & standalone mobile use) -->
   <script>
 /*! For license information please see Tone.js.LICENSE.txt */
@@ -86,36 +93,89 @@
       animation: spin 14s linear infinite;
     }
 
+    .brand-header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #00f0ff 0%, #c084fc 52%, #ff00aa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
+    }
+
+    .brand-en {
+      margin-top: 4px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: rgba(175, 200, 255, 0.72);
+    }
+
     .start-label {
       color: #ffffff;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 900;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-align: center;
       text-shadow: 0 0 14px rgba(0, 240, 255, 0.85);
       line-height: 1.45;
     }
 
+    .start-label small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.56rem;
+      letter-spacing: 0.24em;
+      color: rgba(190, 238, 255, 0.78);
+    }
+
     .sub-emblem {
-      margin-top: 24px;
+      margin-top: 20px;
       font-family: 'Rajdhani', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.32em;
-      color: rgba(175, 195, 255, 0.65);
+      letter-spacing: 0.1em;
+      color: rgba(220, 232, 255, 0.86);
       text-align: center;
     }
 
+    .zone-guide-strip {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .zone-guide-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(220, 235, 255, 0.84);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(130, 165, 255, 0.26);
+    }
+
     .start-btn-row {
-      margin-top: 26px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
     }
 
-    #tutorial-open-btn, #studio-open-btn {
-      padding: 11px 18px;
+    #tutorial-open-btn, #studio-open-btn, #vault-open-btn {
+      padding: 10px 15px;
       border-radius: 999px;
       background: rgba(0, 240, 255, 0.1);
       border: 1px solid rgba(0, 240, 255, 0.52);
@@ -123,19 +183,25 @@
       font-family: 'Orbitron', 'Rajdhani', sans-serif;
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
       transition: transform 0.15s ease, background 0.2s ease;
     }
 
     #studio-open-btn {
       background: rgba(255, 0, 170, 0.12);
       border-color: rgba(255, 0, 170, 0.55);
-      box-shadow: 0 0 20px rgba(255, 0, 170, 0.2);
+      box-shadow: 0 0 18px rgba(255, 0, 170, 0.18);
     }
 
-    #tutorial-open-btn:active, #studio-open-btn:active {
+    #vault-open-btn {
+      background: rgba(255, 68, 102, 0.12);
+      border-color: rgba(255, 68, 102, 0.58);
+      box-shadow: 0 0 18px rgba(255, 68, 102, 0.18);
+    }
+
+    #tutorial-open-btn:active, #studio-open-btn:active, #vault-open-btn:active {
       transform: scale(0.95);
       background: rgba(0, 240, 255, 0.24);
     }
@@ -458,8 +524,8 @@
 
     .studio-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .studio-tab {
@@ -609,39 +675,196 @@
       cursor: pointer;
     }
 
+    /* Recording Vault List */
+    .rec-vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 44dvh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .rec-empty {
+      padding: 24px 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(150, 180, 255, 0.26);
+      background: rgba(255, 255, 255, 0.03);
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: rgba(195, 215, 255, 0.72);
+    }
+
+    .rec-item {
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(0, 240, 255, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rec-item.playing {
+      border-color: #00f0ff;
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rec-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rec-meta {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.56rem;
+      color: rgba(175, 200, 255, 0.72);
+      white-space: nowrap;
+    }
+
+    .rec-wave {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 4px;
+      border-radius: 6px;
+      background: rgba(4, 8, 22, 0.65);
+    }
+
+    .rec-wave span {
+      flex: 1;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #00f0ff 0%, #ff00aa 100%);
+      min-height: 3px;
+    }
+
+    .rec-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rec-act-btn {
+      flex: 1;
+      min-width: 58px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(160, 185, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eef6ff;
+      font-family: 'Orbitron', 'Rajdhani', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .rec-act-btn.primary {
+      border-color: rgba(0, 240, 255, 0.58);
+      background: rgba(0, 240, 255, 0.14);
+    }
+
+    .rec-act-btn.danger {
+      flex: 0 0 auto;
+      min-width: 34px;
+      border-color: rgba(255, 70, 100, 0.42);
+      color: #ff8aa0;
+    }
+
     /* Top Minimal Pills */
-    #prog-pill, #home-pill, #bpm-pill {
+    #prog-pill, #home-pill, #rec-pill, #bpm-pill {
       position: fixed;
       top: max(10px, env(safe-area-inset-top));
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: 6px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(8, 12, 28, 0.88);
       color: rgba(255, 255, 255, 0.92);
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       cursor: pointer;
       touch-action: none;
       transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    #home-pill {
+    #center-pills {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      padding: 5px 11px;
-      font-size: 0.62rem;
-      border: 1px solid rgba(160, 185, 255, 0.36);
-      color: rgba(220, 232, 255, 0.88);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    #home-pill:active {
-      transform: translateX(-50%) scale(0.94);
-      border-color: rgba(0, 240, 255, 0.78);
+    #center-pills #home-pill,
+    #center-pills #rec-pill {
+      position: static;
+      transform: none;
+    }
+
+    #home-pill {
+      padding: 5px 10px;
+      font-size: 0.66rem;
+      border: 1px solid rgba(160, 185, 255, 0.36);
+      color: rgba(220, 232, 255, 0.9);
+    }
+
+    #home-pill:active, #rec-pill:active {
+      transform: scale(0.94);
+    }
+
+    #rec-pill {
+      padding: 5px 10px;
+      font-size: 0.6rem;
+      border: 1px solid rgba(255, 72, 106, 0.46);
+      color: rgba(255, 224, 232, 0.92);
+    }
+
+    #rec-pill.recording {
+      border-color: #ff3355;
+      background: rgba(90, 10, 28, 0.92);
+      box-shadow: 0 0 18px rgba(255, 45, 85, 0.55);
+      color: #ffffff;
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3355;
+      box-shadow: 0 0 8px #ff3355;
+    }
+
+    #rec-pill.recording .rec-dot {
+      animation: recPulse 0.9s infinite ease-in-out;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
     }
 
     #prog-pill {
@@ -688,6 +911,7 @@
 
     body.theme-paper #prog-pill,
     body.theme-paper #home-pill,
+    body.theme-paper #rec-pill:not(.recording),
     body.theme-paper #bpm-pill {
       background: rgba(244, 241, 234, 0.94);
       color: #18181b;
@@ -719,19 +943,116 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Bottom Compact Performance Dock (Loop / Arp / Vibe) */
+    #perf-dock {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100vw - 20px);
+    }
+
+    .dock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(8, 12, 28, 0.86);
+      border: 1px solid rgba(150, 180, 255, 0.34);
+      color: rgba(230, 240, 255, 0.9);
+      font-family: 'Orbitron', 'Rajdhani', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dock-pill:active {
+      transform: scale(0.94);
+    }
+
+    .dock-pill.active {
+      border-color: #00f0ff;
+      background: rgba(0, 72, 92, 0.86);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .dock-pill.loop-rec {
+      border-color: #ff3355;
+      background: rgba(96, 12, 30, 0.92);
+      box-shadow: 0 0 16px rgba(255, 45, 85, 0.5);
+      color: #ffffff;
+    }
+
+    .dock-pill.loop-overdub {
+      border-color: #ff9900;
+      background: rgba(92, 48, 8, 0.9);
+      box-shadow: 0 0 14px rgba(255, 153, 0, 0.45);
+      color: #ffffff;
+    }
+
+    .dock-pill.hidden {
+      display: none;
+    }
+
+    body.theme-paper .dock-pill:not(.active):not(.loop-rec):not(.loop-overdub) {
+      background: rgba(244, 241, 234, 0.94);
+      color: #18181b;
+      border-color: rgba(24, 24, 27, 0.28);
+    }
+
+    .wx-tip {
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 180, 0, 0.12);
+      border: 1px solid rgba(255, 180, 0, 0.42);
+      color: #ffe3a3;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.76rem;
+      text-align: center;
+      max-width: 320px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .wx-tip.show {
+      display: block;
+    }
   </style>
 </head>
 <body>
   <!-- Start Screen -->
   <div id="start-overlay">
+    <div class="brand-header">
+      <div class="brand-title">指尖电音</div>
+      <div class="brand-en">FINGERSYNTH · V1.2</div>
+    </div>
     <div class="pulse-ring">
-      <div class="start-label">TAP TO<br>PLAY</div>
+      <div class="start-label">点击开始<br>演奏<small>TAP TO PLAY</small></div>
     </div>
-    <div class="sub-emblem">AETHER // CHORD GLIDE & DRUM MATRIX</div>
+    <div class="sub-emblem">手机划屏电子乐器 · 零乐理即兴创作</div>
+    <div class="zone-guide-strip">
+      <span class="zone-guide-chip">上 · 靶心镲片</span>
+      <span class="zone-guide-chip">中 · 6轨和弦</span>
+      <span class="zone-guide-chip">下 · 节奏鼓点</span>
+    </div>
     <div class="start-btn-row">
-      <button id="tutorial-open-btn" type="button">玩法演示 / TUTORIAL</button>
-      <button id="studio-open-btn" type="button">音色 & 和弦 / STUDIO</button>
+      <button id="tutorial-open-btn" type="button">玩法演示</button>
+      <button id="studio-open-btn" type="button">灵感 & 音色</button>
+      <button id="vault-open-btn" type="button">录音库</button>
     </div>
+    <div class="wx-tip" id="wx-tip"></div>
   </div>
 
   <!-- 4-Step Tutorial Modal -->
@@ -793,16 +1114,29 @@
   <div id="studio-modal" aria-hidden="true">
     <div class="studio-card">
       <div class="tut-header">
-        <span class="tut-badge" style="color:#ff00aa;">AETHER STUDIO // SOUND & CHORDS</span>
+        <span class="tut-badge" style="color:#ff00aa;">指尖电音 STUDIO // V1.2</span>
         <button class="tut-close" id="studio-close-btn" type="button">✕</button>
       </div>
 
       <div class="studio-tabs">
-        <button class="studio-tab active" data-tab="sound" type="button">音色切换 SOUND</button>
-        <button class="studio-tab" data-tab="chords" type="button">自定义和弦 CHORDS</button>
+        <button class="studio-tab active" data-tab="sound" type="button">灵感 & 音色</button>
+        <button class="studio-tab" data-tab="chords" type="button">自定义和弦</button>
+        <button class="studio-tab" data-tab="records" id="studio-tab-records" type="button">录音库</button>
       </div>
 
       <div class="studio-pane active" id="studio-pane-sound">
+        <div class="studio-sec-label">
+          <span>一键场景灵感包 / VIBE PRESETS</span>
+          <span style="color:#00f0ff;font-size:0.54rem;">同步主题+和弦+音色+鼓组</span>
+        </div>
+        <div class="preset-grid-2" id="vibe-grid"></div>
+
+        <div class="studio-sec-label">
+          <span>一键伴奏鼓点 (载入 4 小节循环)</span>
+          <button class="studio-mini-btn" id="groove-stop-btn" type="button">■ 停止循环</button>
+        </div>
+        <div class="preset-grid-3" id="groove-grid"></div>
+
         <div class="studio-sec-label">
           <span>和弦合成器音色 / CHORD TIMBRE</span>
           <button class="studio-mini-btn" id="audition-chord-btn" type="button">▶ 试听和弦</button>
@@ -839,8 +1173,16 @@
         <div class="chip-wrap" id="studio-qual-chips"></div>
       </div>
 
+      <div class="studio-pane" id="studio-pane-records">
+        <div class="studio-sec-label">
+          <span id="rec-vault-status">本地录音库 (最长 90s / WAV 无损)</span>
+          <button class="studio-mini-btn" id="studio-rec-toggle-btn" type="button">● 开始录制</button>
+        </div>
+        <div class="rec-vault-list" id="rec-vault-list"></div>
+      </div>
+
       <div class="tut-actions">
-        <button class="tut-btn-play" id="studio-play-btn" type="button">保存并开始演奏</button>
+        <button class="tut-btn-play" id="studio-play-btn" type="button">返回演奏</button>
       </div>
     </div>
   </div>
@@ -851,8 +1193,14 @@
     <span id="prog-text">NEO-SOUL</span>
   </div>
 
-  <!-- Center Pill: Return to Start / Tutorial Screen -->
-  <div id="home-pill" title="返回开始界面 / 查看教程">⌂ MENU</div>
+  <!-- Center Pills: Menu (Tap: Start Screen / Long-Press: Studio) & Recorder (Tap: Rec / Long-Press: Vault) -->
+  <div id="center-pills">
+    <div id="home-pill" title="轻点返回首页 / 长按打开 Studio">⌂</div>
+    <div id="rec-pill" title="轻点开始或停止录音 / 长按打开录音库">
+      <span class="rec-dot"></span>
+      <span id="rec-text">REC</span>
+    </div>
+  </div>
 
   <!-- Right Pill: BPM (Tap: Metronome/Tap-Tempo | Drag: 60-180 | Double-Tap: Copy Share URL) -->
   <div id="bpm-pill">
@@ -861,6 +1209,15 @@
   </div>
 
   <div id="rhythm-toast">SYNCED</div>
+
+  <!-- Bottom Compact Performance Dock: 4-Bar Event Looper, Arpeggiator & Vibe Switcher -->
+  <div id="perf-dock">
+    <div class="dock-pill" id="loop-pill" title="轻点录/播/叠录 4 小节循环；长按暂停">🔁 LOOP</div>
+    <div class="dock-pill hidden" id="loop-clear-pill" title="轻点撤销上一层；长按清空循环">↶ 撤销</div>
+    <div class="dock-pill" id="arp-pill" title="轻点切换琶音方向；长按切换 8 分/16 分">🎹 ARP</div>
+    <div class="dock-pill" id="vibe-pill" title="轻点切换场景灵感包；长按打开 Studio">✨ 灵感</div>
+  </div>
+
   <canvas id="stage"></canvas>
 
   <script>
@@ -884,17 +1241,33 @@
       const progText = document.getElementById('prog-text');
       const progDot = document.getElementById('prog-dot');
       const homePill = document.getElementById('home-pill');
+      const recPill = document.getElementById('rec-pill');
+      const recText = document.getElementById('rec-text');
       const bpmPill = document.getElementById('bpm-pill');
       const bpmText = document.getElementById('bpm-text');
       const toastEl = document.getElementById('rhythm-toast');
 
       const studioOpenBtn = document.getElementById('studio-open-btn');
+      const vaultOpenBtn = document.getElementById('vault-open-btn');
       const studioModal = document.getElementById('studio-modal');
       const studioCloseBtn = document.getElementById('studio-close-btn');
       const studioPlayBtn = document.getElementById('studio-play-btn');
       const studioTabs = document.querySelectorAll('.studio-tab');
+      const studioTabRecords = document.getElementById('studio-tab-records');
       const studioPaneSound = document.getElementById('studio-pane-sound');
       const studioPaneChords = document.getElementById('studio-pane-chords');
+      const studioPaneRecords = document.getElementById('studio-pane-records');
+      const recVaultStatus = document.getElementById('rec-vault-status');
+      const recVaultList = document.getElementById('rec-vault-list');
+      const studioRecToggleBtn = document.getElementById('studio-rec-toggle-btn');
+      const wxTip = document.getElementById('wx-tip');
+      const vibeGrid = document.getElementById('vibe-grid');
+      const grooveGrid = document.getElementById('groove-grid');
+      const grooveStopBtn = document.getElementById('groove-stop-btn');
+      const loopPill = document.getElementById('loop-pill');
+      const loopClearPill = document.getElementById('loop-clear-pill');
+      const arpPill = document.getElementById('arp-pill');
+      const vibePill = document.getElementById('vibe-pill');
       const timbreGrid = document.getElementById('timbre-grid');
       const drumkitGrid = document.getElementById('drumkit-grid');
       const auditionChordBtn = document.getElementById('audition-chord-btn');
@@ -931,8 +1304,8 @@
           desc: '首次触碰自动校准基准；仅在和弦区顶部与底部 15% 区域内触发曲线渐变陀螺仪（音高弯音与滤波呼吸），触碰鼓组仍保留镲片俯仰变化；从最右边缘向左划入触发 Riser。'
         },
         {
-          title: '顶栏极简手势 & Studio 音色和弦',
-          desc: '左上胶囊轻点或摇晃切换和弦进行，长按切主题；居中 ⌂ MENU 轻点返回首页，长按直达音色与自定义和弦 Studio；右上 BPM 胶囊支持测速、拖曳调速与双击分享。'
+          title: '顶栏录制、底部循环/琶音 & 灵感包',
+          desc: '顶栏 ● REC 可无损录制 WAV 并存入录音库；底部 LOOP 支持 4 小节鼓点与和弦叠录，ARP 开启节奏琶音，✨ 灵感一键切换场景套装（长按进 Studio 载入内置伴奏鼓点）。'
         }
       ];
       let currentTutPage = 0;
@@ -1169,6 +1542,109 @@
         }
       ];
 
+      const VIBE_PRESETS = [
+        {
+          id: 'rain_night',
+          label: '深夜雨窗',
+          desc: 'Lo-Fi 电钢 · 磁带鼓 · 88 BPM',
+          progId: 'lofi', timbreId: 'rhodes', kitId: 'lofi', themeId: 'cyber', bpm: 88, arpMode: 'off'
+        },
+        {
+          id: 'cyber_neon',
+          label: '赛博霓虹',
+          desc: 'Neo-Soul 锯齿 · 电子鼓 · 118 BPM',
+          progId: 'neosoul', timbreId: 'warm_saw', kitId: 'cyber', themeId: 'cyber', bpm: 118, arpMode: 'off'
+        },
+        {
+          id: 'sunset_pop',
+          label: '海风日落',
+          desc: 'City Pop 拨弦 · 上行琶音 · 112 BPM',
+          progId: 'citypop', timbreId: 'pluck', kitId: 'cyber', themeId: 'vaporwave', bpm: 112, arpMode: 'up'
+        },
+        {
+          id: 'dark_mono',
+          label: '暗夜独白',
+          desc: '小调氛围 · 808 重低音 · 96 BPM',
+          progId: 'dark', timbreId: 'pad', kitId: '808', themeId: 'mono', bpm: 96, arpMode: 'bounce'
+        }
+      ];
+
+      function expandBarPattern(barEvents) {
+        const out = [];
+        for (let bar = 0; bar < 4; bar++) {
+          const offset = bar * 16;
+          for (let i = 0; i < barEvents.length; i++) {
+            out.push({ ...barEvents[i], step: offset + barEvents[i].step });
+          }
+        }
+        return out;
+      }
+
+      const GROOVE_SEEDS = [
+        {
+          id: 'lofi',
+          label: 'LO-FI 律动',
+          desc: '慵懒切分',
+          kitId: 'lofi',
+          events: expandBarPattern([
+            { step: 0, type: 'bot', idx: 0, vel: 0.92 },
+            { step: 7, type: 'bot', idx: 0, vel: 0.72 },
+            { step: 10, type: 'bot', idx: 0, vel: 0.85 },
+            { step: 4, type: 'bot', idx: 1, vel: 0.86 },
+            { step: 12, type: 'bot', idx: 1, vel: 0.88 },
+            { step: 0, type: 'bot', idx: 2, vel: 0.55 },
+            { step: 2, type: 'bot', idx: 2, vel: 0.42 },
+            { step: 4, type: 'bot', idx: 2, vel: 0.58 },
+            { step: 6, type: 'bot', idx: 2, vel: 0.44 },
+            { step: 8, type: 'bot', idx: 2, vel: 0.55 },
+            { step: 10, type: 'bot', idx: 2, vel: 0.42 },
+            { step: 12, type: 'bot', idx: 2, vel: 0.58 },
+            { step: 14, type: 'bot', idx: 2, vel: 0.48 }
+          ])
+        },
+        {
+          id: 'house',
+          label: 'HOUSE 四拍',
+          desc: '动感四四拍',
+          kitId: 'cyber',
+          events: expandBarPattern([
+            { step: 0, type: 'bot', idx: 0, vel: 0.96 },
+            { step: 4, type: 'bot', idx: 0, vel: 0.92 },
+            { step: 8, type: 'bot', idx: 0, vel: 0.95 },
+            { step: 12, type: 'bot', idx: 0, vel: 0.92 },
+            { step: 4, type: 'bot', idx: 1, vel: 0.82 },
+            { step: 12, type: 'bot', idx: 1, vel: 0.86 },
+            { step: 2, type: 'bot', idx: 2, vel: 0.72 },
+            { step: 6, type: 'bot', idx: 2, vel: 0.72 },
+            { step: 10, type: 'bot', idx: 2, vel: 0.72 },
+            { step: 14, type: 'bot', idx: 2, vel: 0.78 }
+          ])
+        },
+        {
+          id: 'trap',
+          label: 'TRAP 808',
+          desc: '滚奏重低音',
+          kitId: '808',
+          events: expandBarPattern([
+            { step: 0, type: 'bot', idx: 0, vel: 0.98 },
+            { step: 6, type: 'bot', idx: 0, vel: 0.84 },
+            { step: 10, type: 'bot', idx: 0, vel: 0.9 },
+            { step: 8, type: 'bot', idx: 1, vel: 0.92 },
+            { step: 0, type: 'bot', idx: 2, vel: 0.58 },
+            { step: 2, type: 'bot', idx: 2, vel: 0.52 },
+            { step: 4, type: 'bot', idx: 2, vel: 0.6 },
+            { step: 6, type: 'bot', idx: 2, vel: 0.52 },
+            { step: 8, type: 'bot', idx: 2, vel: 0.6 },
+            { step: 10, type: 'bot', idx: 2, vel: 0.55 },
+            { step: 11, type: 'bot', idx: 2, vel: 0.45 },
+            { step: 12, type: 'bot', idx: 2, vel: 0.65 },
+            { step: 13, type: 'bot', idx: 2, vel: 0.48 },
+            { step: 14, type: 'bot', idx: 2, vel: 0.62 },
+            { step: 15, type: 'bot', idx: 2, vel: 0.52 }
+          ])
+        }
+      ];
+
       const THEMES = [
         {
           id: 'cyber',
@@ -1246,7 +1722,36 @@
       let currentThemeIndex = 0;
       let currentTimbreIndex = 0;
       let currentDrumKitIndex = 0;
+      let currentVibeIndex = -1;
       let selectedStudioLane = 0;
+      let looperChordIndex = -1;
+      let transportStep = 0;
+
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+      if (isWeChat && wxTip) {
+        wxTip.textContent = location.protocol === 'file:'
+          ? '检测到微信本地预览：请改用网页链接（GitHub Pages）或点右上角「用其他应用打开」以正常发声。'
+          : '微信内可直接演奏与录音；如需导出 WAV 到本地文件，点右上角「···」选「在浏览器中打开」。';
+        wxTip.classList.add('show');
+      }
+
+      // Arpeggiator State (Synced to Master 16n Clock)
+      const ARP_MODES = ['off', 'up', 'down', 'bounce'];
+      const arp = {
+        mode: 'off',
+        rate: '8n', // '8n' | '16n'
+        step: 0
+      };
+
+      // 4-Bar (64-Step) Event Looper State (Zero audio buffer RAM overhead)
+      const looper = {
+        state: 'idle', // 'idle' | 'recording' | 'playing' | 'overdub' | 'paused'
+        layers: [],    // Array of committed layers (each layer is array of step events)
+        pendingLayer: [],
+        recStepCount: 0,
+        visualStep: 0,
+        activeGrooveId: null
+      };
 
       // Chord + Latch State
       let currentChordIndex = -1;
@@ -1441,36 +1946,76 @@
         }
       }
 
-      function playChordVoice(chordIdx, useHigh) {
+      function hasLiveMidPointer() {
+        let found = false;
+        activePointers.forEach((p) => {
+          if (p.zone === 'mid') found = true;
+        });
+        return found;
+      }
+
+      function recordLooperEvent(evt) {
+        if (looper.state !== 'recording' && looper.state !== 'overdub') return;
+        const step = transportStep % 64;
+        const dup = looper.pendingLayer.some(e => e.step === step && e.type === evt.type && e.idx === evt.idx && e.lane === evt.lane);
+        if (!dup) {
+          looper.pendingLayer.push({ ...evt, step });
+        }
+      }
+
+      function playChordVoice(chordIdx, useHigh, fromLooper = false) {
         if (!audioReady || !chordSynth) return;
         const c = getChords()[chordIdx];
         if (!c) return;
         const nowSec = performance.now() / 1000;
-        if (chordIdx === currentChordIndex && useHigh === octaveBoostActive && nowSec - lastTriggerTime.chord < MIN_CHORD_RETRIGGER_SEC) {
+        if (!fromLooper && chordIdx === currentChordIndex && useHigh === octaveBoostActive && nowSec - lastTriggerTime.chord < MIN_CHORD_RETRIGGER_SEC) {
           return;
         }
-        lastTriggerTime.chord = nowSec;
+        if (!fromLooper) {
+          lastTriggerTime.chord = nowSec;
+          currentChordIndex = chordIdx;
+          octaveBoostActive = !!useHigh;
+          recordLooperEvent({ type: 'chord', lane: chordIdx, high: !!useHigh });
+        } else {
+          looperChordIndex = chordIdx;
+        }
+
+        // If ARP mode is active, trigger first note cleanly and let 16n clock drive subsequent notes
+        if (arp.mode !== 'off') {
+          arp.step = 0;
+          const now = safeNow(0.002);
+          const pool = useHigh ? [...c.notes, ...c.high] : c.notes;
+          const firstNote = arp.mode === 'down' ? pool[pool.length - 1] : pool[0];
+          if (firstNote) {
+            chordSynth.triggerAttackRelease(firstNote, arp.rate === '16n' ? '16n' : '8n', now + 0.003, 0.64);
+            arp.step = 1;
+          }
+          return;
+        }
+
         const now = safeNow(0.002);
         chordSynth.releaseAll(now);
         chordSynth.triggerAttack(c.notes, now + 0.005, 0.68);
-        currentChordIndex = chordIdx;
         if (useHigh && highOvertonesSynth) {
           highOvertonesSynth.releaseAll(now);
           highOvertonesSynth.triggerAttack(c.high, now + 0.007, 0.54);
-          octaveBoostActive = true;
         } else if (highOvertonesSynth) {
           highOvertonesSynth.releaseAll(now);
-          octaveBoostActive = false;
         }
       }
 
-      function releaseChordVoice() {
+      function releaseChordVoice(fromLooper = false) {
         if (!audioReady || !chordSynth) return;
+        if (!fromLooper) {
+          recordLooperEvent({ type: 'chordOff' });
+          currentChordIndex = -1;
+          octaveBoostActive = false;
+        } else {
+          looperChordIndex = -1;
+        }
         const now = safeNow(0.002);
         chordSynth.releaseAll(now);
         if (highOvertonesSynth) highOvertonesSynth.releaseAll(now);
-        currentChordIndex = -1;
-        octaveBoostActive = false;
       }
 
       function applyProgression(index, announce = false) {
@@ -1654,6 +2199,7 @@
           return;
         }
         try {
+          // Keep single shared Tone context so Transport & Destination clocks stay synchronized
           try {
             Tone.context.lookAhead = 0.045;
           } catch (ctxErr) {}
@@ -1777,20 +2323,119 @@
           metroClickSynth.volume.value = -8;
 
           Tone.Transport.bpm.value = metro.bpm;
-          setupMetronomeLoop();
+          setupMasterTransportClock();
           audioReady = true;
+          syncTransportState();
         } catch (err) {
           console.error('Audio initialization error:', err);
         }
       }
 
-      function setupMetronomeLoop() {
+      function syncTransportState() {
+        if (!audioReady || typeof Tone === 'undefined') return;
+        const needTransport = metro.active || arp.mode !== 'off' ||
+          looper.state === 'recording' || looper.state === 'playing' || looper.state === 'overdub';
+        if (needTransport) {
+          if (Tone.Transport.state !== 'started') {
+            Tone.Transport.start();
+          }
+        } else {
+          if (Tone.Transport.state === 'started') {
+            Tone.Transport.stop();
+          }
+        }
+      }
+
+      function updateDockUI() {
+        if (loopPill) {
+          loopPill.classList.remove('active', 'loop-rec', 'loop-overdub');
+          const barNum = Math.floor(looper.visualStep / 16) + 1;
+          if (looper.state === 'recording') {
+            loopPill.classList.add('loop-rec');
+            loopPill.textContent = `● 录 ${barNum}/4`;
+          } else if (looper.state === 'overdub') {
+            loopPill.classList.add('loop-overdub');
+            loopPill.textContent = `+ 叠 ${barNum}/4`;
+          } else if (looper.state === 'playing') {
+            loopPill.classList.add('active');
+            loopPill.textContent = `▶ ${barNum}/4`;
+          } else if (looper.state === 'paused') {
+            loopPill.textContent = `⏸ LOOP`;
+          } else {
+            loopPill.textContent = `🔁 LOOP`;
+          }
+        }
+        if (loopClearPill) {
+          const hasContent = looper.layers.length > 0 || looper.state === 'recording' || looper.state === 'overdub';
+          loopClearPill.classList.toggle('hidden', !hasContent);
+          loopClearPill.textContent = looper.layers.length > 1 ? `↶ 撤(${looper.layers.length})` : '✕ 清空';
+        }
+        if (arpPill) {
+          const modeLabels = { off: 'OFF', up: 'UP', down: 'DN', bounce: 'BNC' };
+          arpPill.classList.toggle('active', arp.mode !== 'off');
+          arpPill.textContent = arp.mode === 'off'
+            ? '🎹 ARP'
+            : `🎹 ${modeLabels[arp.mode]}·${arp.rate === '16n' ? '16' : '8'}`;
+        }
+        if (vibePill) {
+          const activeVibe = currentVibeIndex >= 0 ? VIBE_PRESETS[currentVibeIndex] : null;
+          vibePill.classList.toggle('active', !!activeVibe);
+          vibePill.textContent = activeVibe ? `✨ ${activeVibe.label}` : '✨ 灵感';
+        }
+      }
+
+      function playTopCymbalAudioAt(idx, intensity, time, isRoll = false) {
+        if (!audioReady || Tone.context.state !== 'running') return;
+        const pad = TOP_PADS[idx];
+        if (!pad) return;
+        if (cymbalBrightnessFilter) {
+          const targetCutoff = 1800 * Math.pow(9800 / 1800, intensity);
+          cymbalBrightnessFilter.frequency.setTargetAtTime(targetCutoff, time, 0.012);
+          cymbalBrightnessFilter.Q.setTargetAtTime(0.75 + intensity * 0.65, time, 0.012);
+        }
+        const pitchBend = 1 + (gyro.activeInDrumZone ? (gyro.curvedX * 0.14 + gyro.curvedY * 0.09) : 0);
+        const velocity = Math.max(0.32, Math.min(1, (0.35 + intensity * 0.65) * (isRoll ? 0.78 : 1)));
+        const hitFreq = pad.baseFreq * pitchBend;
+
+        if (pad.id === 'crash' && crashSynth) {
+          crashSynth.envelope.decay = pad.baseDecay * (0.72 + intensity * 0.42);
+          crashSynth.triggerAttackRelease(hitFreq, pad.duration, time, velocity);
+        } else if (pad.id === 'ride' && rideSynth) {
+          rideSynth.envelope.decay = pad.baseDecay * (0.75 + intensity * 0.35);
+          rideSynth.triggerAttackRelease(hitFreq, pad.duration, time, velocity);
+        } else if (pad.id === 'splash' && splashSynth) {
+          splashSynth.envelope.decay = pad.baseDecay * (0.75 + intensity * 0.35);
+          splashSynth.triggerAttackRelease(hitFreq, pad.duration, time, velocity);
+        }
+      }
+
+      function playBotDrumAudioAt(idx, velocity, time) {
+        if (!audioReady || Tone.context.state !== 'running') return;
+        const pad = BOT_PADS[idx];
+        if (!pad) return;
+        const vel = Math.max(0.2, Math.min(1, velocity));
+        const kit = getDrumKit();
+        if (pad.id === 'kick' && kickSynth) {
+          kickSynth.triggerAttackRelease(kit.kickNote, kit.kickDur, time, vel);
+        } else if (pad.id === 'snare' && snareNoiseSynth) {
+          snareNoiseSynth.triggerAttackRelease('16n', time, vel * 0.9);
+          if (snareBodySynth) snareBodySynth.triggerAttackRelease(kit.snareBodyNote, '16n', time, vel * 0.75);
+        } else if (pad.id === 'hihat' && hatSynth) {
+          hatSynth.triggerAttackRelease(kit.hatFreq, '32n', time, vel * 0.85);
+        }
+      }
+
+      function setupMasterTransportClock() {
         if (metroEventId !== null) {
           Tone.Transport.clear(metroEventId);
         }
+        transportStep = 0;
         metroEventId = Tone.Transport.scheduleRepeat((time) => {
-          const isAccent = metro.beatIndex % 4 === 0;
-          if (metro.active && metroClickSynth) {
+          const step = transportStep;
+
+          // 1. Metronome on quarter notes (every 4 sixteenth steps)
+          if (metro.active && step % 4 === 0 && metroClickSynth) {
+            const isAccent = step % 16 === 0;
             metroClickSynth.triggerAttackRelease(isAccent ? 'C6' : 'G5', '32n', time, isAccent ? 0.85 : 0.45);
             Tone.Draw.schedule(() => {
               metro.beatFlash = 1;
@@ -1800,8 +2445,120 @@
               setTimeout(() => bpmPill.classList.remove('beat-accent'), 110);
             }, time);
           }
-          metro.beatIndex = (metro.beatIndex + 1) % 4;
-        }, '4n');
+
+          // 2. 4-Bar Event Looper Playback (committed layers)
+          if ((looper.state === 'playing' || looper.state === 'overdub') && looper.layers.length > 0) {
+            for (let l = 0; l < looper.layers.length; l++) {
+              const layer = looper.layers[l];
+              for (let e = 0; e < layer.length; e++) {
+                const ev = layer[e];
+                if (ev.step !== step) continue;
+                if (ev.type === 'bot') {
+                  playBotDrumAudioAt(ev.idx, ev.vel || 0.88, time);
+                  Tone.Draw.schedule(() => {
+                    padFlashes.bot[ev.idx] = 0.88;
+                    if (ev.idx === 0) globalBeatPulse = Math.max(globalBeatPulse, 0.85);
+                  }, time);
+                } else if (ev.type === 'top') {
+                  playTopCymbalAudioAt(ev.idx, ev.intensity || 0.7, time, false);
+                  Tone.Draw.schedule(() => {
+                    padFlashes.top[ev.idx] = 0.78;
+                  }, time);
+                } else if (ev.type === 'chord' && !hasLiveMidPointer() && latchedChordIndex < 0) {
+                  looperChordIndex = ev.lane;
+                  const c = getChords()[ev.lane];
+                  if (c && chordSynth && arp.mode === 'off') {
+                    chordSynth.releaseAll(time);
+                    chordSynth.triggerAttack(c.notes, time + 0.004, 0.62);
+                    if (ev.high && highOvertonesSynth) {
+                      highOvertonesSynth.releaseAll(time);
+                      highOvertonesSynth.triggerAttack(c.high, time + 0.006, 0.48);
+                    }
+                  }
+                  Tone.Draw.schedule(() => {
+                    padFlashes.mid[ev.lane] = 0.9;
+                  }, time);
+                } else if (ev.type === 'chordOff' && !hasLiveMidPointer() && latchedChordIndex < 0) {
+                  looperChordIndex = -1;
+                  if (chordSynth && arp.mode === 'off') chordSynth.releaseAll(time);
+                  if (highOvertonesSynth && arp.mode === 'off') highOvertonesSynth.releaseAll(time);
+                }
+              }
+            }
+          }
+
+          // 3. Arpeggiator (8n or 16n synced to master clock)
+          if (arp.mode !== 'off' && chordSynth) {
+            const activeChordIdx = currentChordIndex >= 0
+              ? currentChordIndex
+              : (latchedChordIndex >= 0 ? latchedChordIndex : looperChordIndex);
+            if (activeChordIdx >= 0 && (arp.rate === '16n' || step % 2 === 0)) {
+              const c = getChords()[activeChordIdx];
+              if (c) {
+                const pool = octaveBoostActive ? [...c.notes, ...c.high] : c.notes;
+                const len = pool.length;
+                let noteIdx = 0;
+                if (arp.mode === 'up') {
+                  noteIdx = arp.step % len;
+                } else if (arp.mode === 'down') {
+                  noteIdx = (len - 1) - (arp.step % len);
+                } else if (arp.mode === 'bounce') {
+                  const span = Math.max(1, len * 2 - 2);
+                  const pos = arp.step % span;
+                  noteIdx = pos < len ? pos : span - pos;
+                }
+                const note = pool[noteIdx];
+                if (note) {
+                  chordSynth.triggerAttackRelease(note, arp.rate === '16n' ? '16n' : '8n', time, 0.62);
+                }
+                arp.step++;
+                Tone.Draw.schedule(() => {
+                  padFlashes.mid[activeChordIdx] = Math.max(padFlashes.mid[activeChordIdx], 0.55);
+                }, time);
+              }
+            }
+          }
+
+          // 4. Advance Looper 4-bar state & visual playhead
+          Tone.Draw.schedule(() => {
+            looper.visualStep = step;
+            if (looper.state !== 'idle' && step % 4 === 0) updateDockUI();
+          }, time);
+
+          if (looper.state === 'recording') {
+            looper.recStepCount++;
+            if (looper.recStepCount >= 64) {
+              if (looper.pendingLayer.length > 0) {
+                looper.layers.push(looper.pendingLayer);
+                looper.pendingLayer = [];
+                looper.state = 'playing';
+              } else {
+                looper.state = 'idle';
+              }
+              looper.recStepCount = 0;
+              Tone.Draw.schedule(() => {
+                updateDockUI();
+                showToast(looper.state === 'playing' ? '▶ 4 小节循环已生成' : '未录到音符，已取消');
+                syncTransportState();
+              }, time);
+            }
+          } else if (looper.state === 'overdub') {
+            looper.recStepCount++;
+            if (looper.recStepCount >= 64) {
+              if (looper.pendingLayer.length > 0) {
+                looper.layers.push(looper.pendingLayer);
+                looper.pendingLayer = [];
+                Tone.Draw.schedule(() => {
+                  updateDockUI();
+                  showToast(`+ 叠录层 ${looper.layers.length} 已并入`);
+                }, time);
+              }
+              looper.recStepCount = 0;
+            }
+          }
+
+          transportStep = (transportStep + 1) % 64;
+        }, '16n');
       }
 
       function toggleMetronome(forceState) {
@@ -1809,16 +2566,12 @@
         metro.active = typeof forceState === 'boolean' ? forceState : !metro.active;
         bpmPill.classList.toggle('active', metro.active);
         if (metro.active) {
-          metro.beatIndex = 0;
-          if (Tone.Transport.state !== 'started') {
-            Tone.Transport.start();
-          }
           showToast(`METRONOME ON // ${metro.bpm}`);
         } else {
-          Tone.Transport.stop();
           bpmPill.classList.remove('beat-accent');
           showToast('METRONOME OFF');
         }
+        syncTransportState();
       }
 
       function updateBpm(newBpm) {
@@ -1928,30 +2681,8 @@
 
         if (!audioReady || Tone.context.state !== 'running') return;
         const t = safeNow(0.002);
-        const pad = TOP_PADS[idx];
-
-        // Dynamic Brightness Filter Sweep (smooth setTargetAtTime avoids abrupt filter clicks)
-        if (cymbalBrightnessFilter) {
-          const targetCutoff = 1800 * Math.pow(9800 / 1800, intensity);
-          cymbalBrightnessFilter.frequency.setTargetAtTime(targetCutoff, t, 0.012);
-          cymbalBrightnessFilter.Q.setTargetAtTime(0.75 + intensity * 0.65, t, 0.012);
-        }
-
-        // Subtle curved pitch bend from gyroscope tilt when touching drum zones
-        const pitchBend = 1 + (gyro.activeInDrumZone ? (gyro.curvedX * 0.14 + gyro.curvedY * 0.09) : 0);
-        const velocity = Math.max(0.32, Math.min(1, (0.35 + intensity * 0.65) * (isRoll ? 0.78 : 1)));
-        const hitFreq = pad.baseFreq * pitchBend;
-
-        if (pad.id === 'crash' && crashSynth) {
-          crashSynth.envelope.decay = pad.baseDecay * (0.72 + intensity * 0.42);
-          crashSynth.triggerAttackRelease(hitFreq, pad.duration, t, velocity);
-        } else if (pad.id === 'ride' && rideSynth) {
-          rideSynth.envelope.decay = pad.baseDecay * (0.75 + intensity * 0.35);
-          rideSynth.triggerAttackRelease(hitFreq, pad.duration, t, velocity);
-        } else if (pad.id === 'splash' && splashSynth) {
-          splashSynth.envelope.decay = pad.baseDecay * (0.75 + intensity * 0.35);
-          splashSynth.triggerAttackRelease(hitFreq, pad.duration, t, velocity);
-        }
+        recordLooperEvent({ type: 'top', idx, intensity });
+        playTopCymbalAudioAt(idx, intensity, t, isRoll);
       }
 
       // Trigger Bottom Drum Pads (KICK / SNARE / HAT)
@@ -1967,7 +2698,7 @@
         const theme = getTheme();
         const padW = width / BOT_PADS.length;
         const cx = (idx + 0.5) * padW;
-        const cy = height * (MID_RATIO + (1 - MID_RATIO) * 0.5);
+        const cy = height * (MID_RATIO + (1 - MID_RATIO) * 0.43);
         const color = theme.botPads[idx] || theme.midJudge;
 
         spawnShockwave(cx, cy, color, isRoll ? 70 : 112, 'hex');
@@ -1979,17 +2710,8 @@
         if (!audioReady || Tone.context.state !== 'running') return;
         const t = safeNow(0.002);
         const vel = Math.max(0.2, Math.min(1, velocity));
-        const pad = BOT_PADS[idx];
-        const kit = getDrumKit();
-
-        if (pad.id === 'kick' && kickSynth) {
-          kickSynth.triggerAttackRelease(kit.kickNote, kit.kickDur, t, vel);
-        } else if (pad.id === 'snare' && snareNoiseSynth) {
-          snareNoiseSynth.triggerAttackRelease('16n', t, vel * 0.9);
-          if (snareBodySynth) snareBodySynth.triggerAttackRelease(kit.snareBodyNote, '16n', t, vel * 0.75);
-        } else if (pad.id === 'hihat' && hatSynth) {
-          hatSynth.triggerAttackRelease(kit.hatFreq, '32n', t, vel * 0.85);
-        }
+        recordLooperEvent({ type: 'bot', idx, vel });
+        playBotDrumAudioAt(idx, vel, t);
       }
 
       // Trigger Right-Edge Riser FX
@@ -2422,7 +3144,27 @@
         }
       });
 
-      // --- SOUND & CUSTOM CHORD STUDIO UI ---
+      // --- SOUND, VIBE, GROOVE & CUSTOM CHORD STUDIO UI ---
+      function renderStudioVibes() {
+        if (!vibeGrid) return;
+        vibeGrid.innerHTML = VIBE_PRESETS.map((v, i) => `
+          <button type="button" class="preset-btn ${i === currentVibeIndex ? 'active' : ''}" data-vibe="${i}">
+            <span class="p-name">✨ ${v.label}</span>
+            <span class="p-sub">${v.desc}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderStudioGrooves() {
+        if (!grooveGrid) return;
+        grooveGrid.innerHTML = GROOVE_SEEDS.map((g) => `
+          <button type="button" class="preset-btn ${looper.activeGrooveId === g.id && looper.state === 'playing' ? 'active' : ''}" data-groove="${g.id}">
+            <span class="p-name">🥁 ${g.label}</span>
+            <span class="p-sub">${g.desc}</span>
+          </button>
+        `).join('');
+      }
+
       function renderStudioTimbres() {
         if (!timbreGrid) return;
         timbreGrid.innerHTML = CHORD_TIMBRES.map((t, i) => `
@@ -2475,21 +3217,436 @@
         studioTabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
         studioPaneSound.classList.toggle('active', tabName === 'sound');
         studioPaneChords.classList.toggle('active', tabName === 'chords');
+        studioPaneRecords.classList.toggle('active', tabName === 'records');
+        if (tabName === 'records') {
+          renderStudioRecords();
+        }
       }
 
       function openStudio(tabName = 'sound') {
+        renderStudioVibes();
+        renderStudioGrooves();
         renderStudioTimbres();
         renderStudioDrumKits();
         renderStudioChords();
+        renderStudioRecords();
         switchStudioTab(tabName);
         studioModal.classList.add('open');
         studioModal.setAttribute('aria-hidden', 'false');
       }
 
       function closeStudio() {
+        stopVaultPlayback();
         studioModal.classList.remove('open');
         studioModal.setAttribute('aria-hidden', 'true');
       }
+
+      // --- WAV AUDIO RECORDER & INDEXEDDB RECORDING VAULT ---
+      const MAX_REC_SEC = 90;
+      const MAX_VAULT_ITEMS = 15;
+      let vaultTakes = [];
+      let vaultAudioEl = null;
+      let vaultAudioUrl = null;
+      let playingTakeId = null;
+
+      const recorder = {
+        active: false,
+        startTime: 0,
+        timerId: null,
+        streamDest: null,
+        streamSrc: null,
+        scriptNode: null,
+        silentGain: null,
+        leftChunks: [],
+        rightChunks: [],
+        totalSamples: 0,
+        sampleRate: 48000
+      };
+
+      const RecordsDB = {
+        dbName: 'fingersynth_records_v1',
+        storeName: 'takes',
+        open() {
+          return new Promise((resolve, reject) => {
+            if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(this.storeName)) {
+                db.createObjectStore(this.storeName, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        async getAll() {
+          try {
+            const db = await this.open();
+            return await new Promise((resolve, reject) => {
+              const tx = db.transaction(this.storeName, 'readonly');
+              const req = tx.objectStore(this.storeName).getAll();
+              req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
+              req.onerror = () => reject(req.error);
+            });
+          } catch (e) {
+            return vaultTakes;
+          }
+        },
+        async put(item) {
+          try {
+            const db = await this.open();
+            await new Promise((resolve, reject) => {
+              const tx = db.transaction(this.storeName, 'readwrite');
+              tx.objectStore(this.storeName).put(item);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => reject(tx.error);
+            });
+          } catch (e) {}
+        },
+        async remove(id) {
+          try {
+            const db = await this.open();
+            await new Promise((resolve, reject) => {
+              const tx = db.transaction(this.storeName, 'readwrite');
+              tx.objectStore(this.storeName).delete(id);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => reject(tx.error);
+            });
+          } catch (e) {}
+        }
+      };
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+
+      function encodeWavAndPeaks(leftChunks, rightChunks, sampleRate) {
+        let totalLen = 0;
+        for (let i = 0; i < leftChunks.length; i++) totalLen += leftChunks[i].length;
+        const numChannels = 2;
+        const dataBytes = totalLen * numChannels * 2;
+        const buffer = new ArrayBuffer(44 + dataBytes);
+        const view = new DataView(buffer);
+
+        function writeAscii(offset, str) {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        }
+        writeAscii(0, 'RIFF');
+        view.setUint32(4, 36 + dataBytes, true);
+        writeAscii(8, 'WAVE');
+        writeAscii(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numChannels * 2, true);
+        view.setUint16(32, numChannels * 2, true);
+        view.setUint16(34, 16, true);
+        writeAscii(36, 'data');
+        view.setUint32(40, dataBytes, true);
+
+        const barCount = 36;
+        const peaks = new Array(barCount).fill(0);
+        const samplesPerBar = Math.max(1, Math.floor(totalLen / barCount));
+
+        let byteOffset = 44;
+        let sampleIndex = 0;
+        for (let c = 0; c < leftChunks.length; c++) {
+          const lBuf = leftChunks[c];
+          const rBuf = rightChunks[c];
+          for (let i = 0; i < lBuf.length; i++) {
+            const l = Math.max(-1, Math.min(1, lBuf[i]));
+            const r = Math.max(-1, Math.min(1, rBuf[i]));
+            view.setInt16(byteOffset, l < 0 ? l * 0x8000 : l * 0x7fff, true);
+            byteOffset += 2;
+            view.setInt16(byteOffset, r < 0 ? r * 0x8000 : r * 0x7fff, true);
+            byteOffset += 2;
+
+            const barIdx = Math.min(barCount - 1, Math.floor(sampleIndex / samplesPerBar));
+            const amp = Math.max(Math.abs(l), Math.abs(r));
+            if (amp > peaks[barIdx]) peaks[barIdx] = amp;
+            sampleIndex++;
+          }
+        }
+
+        const maxPeak = Math.max(0.08, ...peaks);
+        const normPeaks = peaks.map(p => Number(Math.max(0.12, Math.min(1, p / maxPeak)).toFixed(2)));
+        return {
+          blob: new Blob([buffer], { type: 'audio/wav' }),
+          durationSec: totalLen / sampleRate,
+          peaks: normPeaks
+        };
+      }
+
+      function updateVaultCountBadges() {
+        const count = vaultTakes.length;
+        if (vaultOpenBtn) {
+          vaultOpenBtn.textContent = count > 0 ? `录音库 (${count})` : '录音库';
+        }
+        if (studioTabRecords) {
+          studioTabRecords.textContent = count > 0 ? `录音库 (${count})` : '录音库';
+        }
+      }
+
+      function updateRecUI() {
+        if (recorder.active) {
+          const elapsed = (performance.now() - recorder.startTime) / 1000;
+          const timeStr = formatDuration(elapsed);
+          recPill.classList.add('recording');
+          recText.textContent = timeStr;
+          if (studioRecToggleBtn) studioRecToggleBtn.textContent = `■ 停止 (${timeStr})`;
+        } else {
+          recPill.classList.remove('recording');
+          recText.textContent = 'REC';
+          if (studioRecToggleBtn) studioRecToggleBtn.textContent = '● 开始录制';
+        }
+      }
+
+      function stopVaultPlayback() {
+        if (vaultAudioEl) {
+          try { vaultAudioEl.pause(); } catch (e) {}
+          vaultAudioEl = null;
+        }
+        if (vaultAudioUrl) {
+          try { URL.revokeObjectURL(vaultAudioUrl); } catch (e) {}
+          vaultAudioUrl = null;
+        }
+        if (playingTakeId !== null) {
+          playingTakeId = null;
+          renderStudioRecords();
+        }
+      }
+
+      async function startRecording() {
+        if (recorder.active) return;
+        await initAudio();
+        if (!audioReady || !masterLimiter) {
+          showToast('请先激活音频引擎');
+          return;
+        }
+        stopVaultPlayback();
+
+        try {
+          const toneCtx = Tone.getContext();
+          const rawCtx = toneCtx.rawContext;
+          const nativeCtx = (rawCtx && rawCtx._nativeAudioContext) ? rawCtx._nativeAudioContext : rawCtx;
+          const streamDest = toneCtx.createMediaStreamDestination();
+          masterLimiter.connect(streamDest);
+          const streamSrc = nativeCtx.createMediaStreamSource(streamDest.stream);
+          const scriptNode = nativeCtx.createScriptProcessor(4096, 2, 2);
+          const silentGain = nativeCtx.createGain();
+          silentGain.gain.value = 0;
+
+          recorder.leftChunks = [];
+          recorder.rightChunks = [];
+          recorder.totalSamples = 0;
+          recorder.sampleRate = toneCtx.sampleRate || nativeCtx.sampleRate || 48000;
+          recorder.streamDest = streamDest;
+          recorder.streamSrc = streamSrc;
+          recorder.scriptNode = scriptNode;
+          recorder.silentGain = silentGain;
+          recorder.active = true;
+          recorder.startTime = performance.now();
+
+          scriptNode.onaudioprocess = (ev) => {
+            if (!recorder.active) return;
+            const inL = ev.inputBuffer.getChannelData(0);
+            const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+            recorder.leftChunks.push(new Float32Array(inL));
+            recorder.rightChunks.push(new Float32Array(inR));
+            recorder.totalSamples += inL.length;
+            if (recorder.totalSamples >= recorder.sampleRate * MAX_REC_SEC) {
+              stopRecording(true);
+            }
+          };
+
+          streamSrc.connect(scriptNode);
+          scriptNode.connect(silentGain);
+          silentGain.connect(nativeCtx.destination);
+
+          updateRecUI();
+          clearInterval(recorder.timerId);
+          recorder.timerId = setInterval(updateRecUI, 250);
+          showToast('● 正在录制 WAV...');
+        } catch (err) {
+          console.error('Recorder start error:', err);
+          recorder.active = false;
+          updateRecUI();
+          showToast('当前浏览器不支持录音');
+        }
+      }
+
+      async function stopRecording(openVault = true) {
+        if (!recorder.active) return;
+        recorder.active = false;
+        clearInterval(recorder.timerId);
+        recorder.timerId = null;
+
+        try {
+          if (masterLimiter && recorder.streamDest) masterLimiter.disconnect(recorder.streamDest);
+        } catch (e) {}
+        try { if (recorder.streamSrc) recorder.streamSrc.disconnect(); } catch (e) {}
+        try { if (recorder.scriptNode) recorder.scriptNode.disconnect(); } catch (e) {}
+        try { if (recorder.silentGain) recorder.silentGain.disconnect(); } catch (e) {}
+        try {
+          if (recorder.streamDest && recorder.streamDest.stream) {
+            recorder.streamDest.stream.getTracks().forEach(tr => tr.stop());
+          }
+        } catch (e) {}
+        if (recorder.scriptNode) recorder.scriptNode.onaudioprocess = null;
+        recorder.streamDest = null;
+        recorder.streamSrc = null;
+        recorder.scriptNode = null;
+        recorder.silentGain = null;
+        updateRecUI();
+
+        const leftChunks = recorder.leftChunks;
+        const rightChunks = recorder.rightChunks;
+        const sampleRate = recorder.sampleRate;
+        const totalSamples = recorder.totalSamples;
+        recorder.leftChunks = [];
+        recorder.rightChunks = [];
+        recorder.totalSamples = 0;
+
+        if (totalSamples < sampleRate * 0.25) {
+          showToast('录音时间过短，未保存');
+          return;
+        }
+
+        const encoded = encodeWavAndPeaks(leftChunks, rightChunks, sampleRate);
+        const now = new Date();
+        const pad2 = n => String(n).padStart(2, '0');
+        const defaultName = `即兴录音 ${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        const take = {
+          id: `rec_${Date.now()}`,
+          name: defaultName,
+          createdAt: Date.now(),
+          durationSec: encoded.durationSec,
+          bpm: metro.bpm,
+          progLabel: PROGRESSIONS[currentProgIndex].label,
+          timbreLabel: getTimbre().label,
+          peaks: encoded.peaks,
+          blob: encoded.blob
+        };
+
+        vaultTakes.unshift(take);
+        await RecordsDB.put(take);
+        while (vaultTakes.length > MAX_VAULT_ITEMS) {
+          const oldest = vaultTakes.pop();
+          if (oldest) await RecordsDB.remove(oldest.id);
+        }
+
+        updateVaultCountBadges();
+        renderStudioRecords();
+        showToast(`已保存录音 · ${formatDuration(take.durationSec)}`);
+        if (openVault) {
+          openStudio('records');
+        }
+      }
+
+      function buildSafeWavFilename(take) {
+        const clean = (take.name || 'fingersynth').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 36);
+        return `指尖电音_${clean}.wav`;
+      }
+
+      function downloadTakeWav(take) {
+        const url = URL.createObjectURL(take.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = buildSafeWavFilename(take);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast(isWeChat ? '微信内若未下载，请点右上角用浏览器打开' : '已开始导出 WAV 音频');
+      }
+
+      async function shareTakeWav(take) {
+        try {
+          const file = new File([take.blob], buildSafeWavFilename(take), { type: 'audio/wav' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: take.name,
+              text: `指尖电音 · FingerSynth 演奏录音 (${take.bpm} BPM)`
+            });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        downloadTakeWav(take);
+      }
+
+      function togglePlayTake(take) {
+        if (playingTakeId === take.id) {
+          stopVaultPlayback();
+          return;
+        }
+        stopVaultPlayback();
+        vaultAudioUrl = URL.createObjectURL(take.blob);
+        vaultAudioEl = new Audio(vaultAudioUrl);
+        playingTakeId = take.id;
+        renderStudioRecords();
+        vaultAudioEl.onended = () => stopVaultPlayback();
+        vaultAudioEl.onerror = () => {
+          stopVaultPlayback();
+          showToast('音频回放失败');
+        };
+        vaultAudioEl.play().catch(() => {
+          stopVaultPlayback();
+          showToast('请再次点击播放');
+        });
+      }
+
+      function renderStudioRecords() {
+        if (!recVaultList) return;
+        updateVaultCountBadges();
+        if (recVaultStatus) {
+          recVaultStatus.textContent = `本地录音库 (${vaultTakes.length}/${MAX_VAULT_ITEMS} · 无损 WAV)`;
+        }
+        if (vaultTakes.length === 0) {
+          recVaultList.innerHTML = `<div class="rec-empty">还没有演奏记录哦<br>演奏时轻点顶部 <strong>● REC</strong> 即可录制，支持随时回放与导出无损 WAV 音频。</div>`;
+          return;
+        }
+        recVaultList.innerHTML = vaultTakes.map((t) => {
+          const isPlaying = playingTakeId === t.id;
+          const sizeMb = (t.blob && t.blob.size ? (t.blob.size / (1024 * 1024)).toFixed(1) : '0.0');
+          const barsHtml = (t.peaks || []).map(p => `<span style="height:${Math.round(p * 100)}%"></span>`).join('');
+          return `
+            <div class="rec-item ${isPlaying ? 'playing' : ''}" data-take-id="${t.id}">
+              <div class="rec-top">
+                <span class="rec-name">${escapeHtml(t.name)}</span>
+                <span class="rec-meta">${formatDuration(t.durationSec)} · ${sizeMb}MB</span>
+              </div>
+              <div class="rec-meta">${t.bpm} BPM · ${escapeHtml(t.progLabel)} · ${escapeHtml(t.timbreLabel)}</div>
+              <div class="rec-wave">${barsHtml}</div>
+              <div class="rec-actions">
+                <button type="button" class="rec-act-btn primary" data-rec-act="play" data-id="${t.id}">${isPlaying ? '⏹ 停止' : '▶ 试听'}</button>
+                <button type="button" class="rec-act-btn" data-rec-act="download" data-id="${t.id}">⬇ WAV</button>
+                <button type="button" class="rec-act-btn" data-rec-act="share" data-id="${t.id}">↗ 分享</button>
+                <button type="button" class="rec-act-btn" data-rec-act="rename" data-id="${t.id}">✎ 改名</button>
+                <button type="button" class="rec-act-btn danger" data-rec-act="delete" data-id="${t.id}" title="删除">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function loadRecordingVault() {
+        vaultTakes = await RecordsDB.getAll();
+        updateVaultCountBadges();
+        renderStudioRecords();
+      }
+      loadRecordingVault();
 
       let auditionTimer = null;
       async function auditionChord(laneIdx) {
@@ -2575,6 +3732,65 @@
         e.stopPropagation();
         e.preventDefault();
         openStudio('sound');
+      });
+
+      vaultOpenBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        openStudio('records');
+      });
+
+      studioRecToggleBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (recorder.active) {
+          stopRecording(true);
+        } else {
+          closeStudio();
+          if (!overlay.classList.contains('hidden')) {
+            handleStartGesture().then(() => startRecording());
+          } else {
+            startRecording();
+          }
+        }
+      });
+
+      recVaultList.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-rec-act]')) {
+          e.stopPropagation();
+        }
+      });
+
+      recVaultList.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-rec-act]');
+        if (!btn) return;
+        e.stopPropagation();
+        const act = btn.dataset.recAct;
+        const id = btn.dataset.id;
+        const take = vaultTakes.find(t => t.id === id);
+        if (!take) return;
+
+        if (act === 'play') {
+          togglePlayTake(take);
+        } else if (act === 'download') {
+          downloadTakeWav(take);
+        } else if (act === 'share') {
+          await shareTakeWav(take);
+        } else if (act === 'rename') {
+          const nextName = window.prompt('请输入新的录音名称', take.name);
+          if (nextName && nextName.trim()) {
+            take.name = nextName.trim().slice(0, 40);
+            await RecordsDB.put(take);
+            renderStudioRecords();
+            showToast('已更新录音名称');
+          }
+        } else if (act === 'delete') {
+          if (playingTakeId === take.id) stopVaultPlayback();
+          vaultTakes = vaultTakes.filter(t => t.id !== take.id);
+          await RecordsDB.remove(take.id);
+          renderStudioRecords();
+          showToast('已删除录音');
+        }
       });
 
       studioCloseBtn.addEventListener('pointerdown', (e) => {
@@ -2685,15 +3901,332 @@
         randomizeCustomChords();
       });
 
-      // Start Overlay & Return-to-Menu Handlers
+      // --- VIBE PRESETS, GROOVE SEEDS, ARP & 4-BAR LOOPER CONTROLLERS ---
+      async function applyVibePreset(index, announce = true) {
+        currentVibeIndex = (index + VIBE_PRESETS.length) % VIBE_PRESETS.length;
+        const v = VIBE_PRESETS[currentVibeIndex];
+        const pIdx = PROGRESSIONS.findIndex(p => p.id === v.progId);
+        const tmIdx = CHORD_TIMBRES.findIndex(t => t.id === v.timbreId);
+        const dkIdx = DRUM_KITS.findIndex(k => k.id === v.kitId);
+        const thIdx = THEMES.findIndex(t => t.id === v.themeId);
+
+        if (thIdx >= 0) applyTheme(thIdx, false);
+        if (tmIdx >= 0) applyChordTimbre(tmIdx, false);
+        if (dkIdx >= 0) applyDrumKit(dkIdx, false);
+        if (pIdx >= 0) applyProgression(pIdx, false);
+        updateBpm(v.bpm);
+
+        arp.mode = v.arpMode || 'off';
+        arp.step = 0;
+        syncTransportState();
+        updateDockUI();
+        renderStudioVibes();
+
+        if (announce) {
+          showToast(`灵感包 // ${v.label}`);
+          spawnShockwave(width * 0.5, height * 0.45, getTheme().topJudge, 150, 'hex');
+        }
+      }
+
+      async function loadGrooveSeed(seedId) {
+        await initAudio();
+        const seed = GROOVE_SEEDS.find(g => g.id === seedId);
+        if (!seed) return;
+        const dkIdx = DRUM_KITS.findIndex(k => k.id === seed.kitId);
+        if (dkIdx >= 0) applyDrumKit(dkIdx, false);
+        looper.layers = [seed.events.map(e => ({ ...e }))];
+        looper.pendingLayer = [];
+        looper.recStepCount = 0;
+        looper.state = 'playing';
+        looper.activeGrooveId = seed.id;
+        transportStep = 0;
+        syncTransportState();
+        updateDockUI();
+        renderStudioGrooves();
+        showToast(`🥁 伴奏循环 // ${seed.label}`);
+      }
+
+      function stopAndClearLooper(announce = true) {
+        looper.state = 'idle';
+        looper.layers = [];
+        looper.pendingLayer = [];
+        looper.recStepCount = 0;
+        looper.visualStep = 0;
+        looper.activeGrooveId = null;
+        if (looperChordIndex >= 0 && !hasLiveMidPointer() && latchedChordIndex < 0) {
+          releaseChordVoice(true);
+        }
+        looperChordIndex = -1;
+        syncTransportState();
+        updateDockUI();
+        renderStudioGrooves();
+        if (announce) showToast('循环已清空');
+      }
+
+      function undoLastLooperLayer() {
+        if (looper.state === 'recording' || looper.state === 'overdub') {
+          looper.pendingLayer = [];
+          looper.recStepCount = 0;
+          looper.state = looper.layers.length > 0 ? 'playing' : 'idle';
+          updateDockUI();
+          syncTransportState();
+          showToast('已取消当前录制层');
+          return;
+        }
+        if (looper.layers.length > 1) {
+          looper.layers.pop();
+          updateDockUI();
+          showToast(`已撤销，剩余 ${looper.layers.length} 层`);
+        } else {
+          stopAndClearLooper(true);
+        }
+      }
+
+      async function handleLoopPillTap() {
+        await initAudio();
+        if (!audioReady) return;
+        if (looper.state === 'idle') {
+          looper.layers = [];
+          looper.pendingLayer = [];
+          looper.recStepCount = 0;
+          looper.activeGrooveId = null;
+          transportStep = 0;
+          looper.state = 'recording';
+          syncTransportState();
+          updateDockUI();
+          showToast('● 开始录制 4 小节循环');
+        } else if (looper.state === 'recording') {
+          if (looper.pendingLayer.length > 0) {
+            looper.layers.push(looper.pendingLayer);
+            looper.pendingLayer = [];
+            looper.recStepCount = 0;
+            looper.state = 'playing';
+            showToast('▶ 开始循环播放');
+          } else {
+            looper.state = 'idle';
+            looper.recStepCount = 0;
+            showToast('未录到音符');
+          }
+          syncTransportState();
+          updateDockUI();
+        } else if (looper.state === 'playing') {
+          looper.pendingLayer = [];
+          looper.recStepCount = 0;
+          looper.state = 'overdub';
+          updateDockUI();
+          showToast('+ 进入叠录模式');
+        } else if (looper.state === 'overdub') {
+          if (looper.pendingLayer.length > 0) {
+            looper.layers.push(looper.pendingLayer);
+            looper.pendingLayer = [];
+          }
+          looper.recStepCount = 0;
+          looper.state = 'playing';
+          updateDockUI();
+          showToast(`▶ 循环中 (${looper.layers.length} 层)`);
+        } else if (looper.state === 'paused') {
+          looper.state = looper.layers.length > 0 ? 'playing' : 'idle';
+          syncTransportState();
+          updateDockUI();
+          showToast('▶ 继续循环');
+        }
+      }
+
+      function togglePauseLooper() {
+        if (looper.state === 'playing' || looper.state === 'overdub' || looper.state === 'recording') {
+          if (looper.pendingLayer.length > 0) {
+            looper.layers.push(looper.pendingLayer);
+            looper.pendingLayer = [];
+          }
+          looper.recStepCount = 0;
+          looper.state = looper.layers.length > 0 ? 'paused' : 'idle';
+          if (looperChordIndex >= 0 && !hasLiveMidPointer() && latchedChordIndex < 0) {
+            releaseChordVoice(true);
+          }
+          syncTransportState();
+          updateDockUI();
+          renderStudioGrooves();
+          showToast('⏸ 循环已暂停');
+        } else if (looper.state === 'paused') {
+          looper.state = 'playing';
+          syncTransportState();
+          updateDockUI();
+          showToast('▶ 继续循环');
+        }
+      }
+
+      async function cycleArpMode() {
+        await initAudio();
+        const nextIdx = (ARP_MODES.indexOf(arp.mode) + 1) % ARP_MODES.length;
+        arp.mode = ARP_MODES[nextIdx];
+        arp.step = 0;
+        if (arp.mode !== 'off' && audioReady && chordSynth) {
+          chordSynth.releaseAll(safeNow(0.002));
+          if (highOvertonesSynth) highOvertonesSynth.releaseAll(safeNow(0.002));
+        }
+        syncTransportState();
+        updateDockUI();
+        const names = { off: '关闭', up: '上行 UP', down: '下行 DOWN', bounce: '折返 BOUNCE' };
+        showToast(`琶音器 // ${names[arp.mode]}`);
+      }
+
+      function toggleArpRate() {
+        arp.rate = arp.rate === '8n' ? '16n' : '8n';
+        if (arp.mode === 'off') arp.mode = 'up';
+        syncTransportState();
+        updateDockUI();
+        showToast(`琶音速度 // ${arp.rate === '16n' ? '16 分音符' : '8 分音符'}`);
+      }
+
+      vibeGrid.addEventListener('pointerdown', async (e) => {
+        const btn = e.target.closest('[data-vibe]');
+        if (!btn) return;
+        e.stopPropagation();
+        e.preventDefault();
+        await initAudio();
+        await applyVibePreset(Number(btn.dataset.vibe), true);
+        if (currentChordIndex < 0 && latchedChordIndex < 0) {
+          auditionChord(0);
+        }
+      });
+
+      grooveGrid.addEventListener('pointerdown', async (e) => {
+        const btn = e.target.closest('[data-groove]');
+        if (!btn) return;
+        e.stopPropagation();
+        e.preventDefault();
+        await loadGrooveSeed(btn.dataset.groove);
+      });
+
+      grooveStopBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        stopAndClearLooper(true);
+      });
+
+      // Bottom Dock Pill Listeners
+      let loopPressTimer = null;
+      let loopLongPressed = false;
+      loopPill.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        loopLongPressed = false;
+        loopPressTimer = setTimeout(() => {
+          loopLongPressed = true;
+          togglePauseLooper();
+        }, 380);
+      });
+      loopPill.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearTimeout(loopPressTimer);
+        if (!loopLongPressed) handleLoopPillTap();
+      });
+      loopPill.addEventListener('pointercancel', () => clearTimeout(loopPressTimer));
+
+      let clearPressTimer = null;
+      let clearLongPressed = false;
+      loopClearPill.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearLongPressed = false;
+        clearPressTimer = setTimeout(() => {
+          clearLongPressed = true;
+          stopAndClearLooper(true);
+        }, 420);
+      });
+      loopClearPill.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearTimeout(clearPressTimer);
+        if (!clearLongPressed) undoLastLooperLayer();
+      });
+      loopClearPill.addEventListener('pointercancel', () => clearTimeout(clearPressTimer));
+
+      let arpPressTimer = null;
+      let arpLongPressed = false;
+      arpPill.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        arpLongPressed = false;
+        arpPressTimer = setTimeout(() => {
+          arpLongPressed = true;
+          toggleArpRate();
+        }, 380);
+      });
+      arpPill.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearTimeout(arpPressTimer);
+        if (!arpLongPressed) cycleArpMode();
+      });
+      arpPill.addEventListener('pointercancel', () => clearTimeout(arpPressTimer));
+
+      let vibePressTimer = null;
+      let vibeLongPressed = false;
+      vibePill.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        vibeLongPressed = false;
+        vibePressTimer = setTimeout(() => {
+          vibeLongPressed = true;
+          openStudio('sound');
+        }, 380);
+      });
+      vibePill.addEventListener('pointerup', async (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearTimeout(vibePressTimer);
+        if (!vibeLongPressed) {
+          await initAudio();
+          await applyVibePreset(currentVibeIndex + 1, true);
+        }
+      });
+      vibePill.addEventListener('pointercancel', () => clearTimeout(vibePressTimer));
+
+      // Start Overlay & Return-to-Menu Handlers (with WeChat / iOS WKWebView audio priming)
+      let lastStartGestureTime = 0;
+      function primeWebAudioUnlock() {
+        if (typeof Tone === 'undefined') return;
+        try {
+          const tc = Tone.getContext();
+          const rawCtx = (tc.rawContext && tc.rawContext._nativeAudioContext) ? tc.rawContext._nativeAudioContext : tc.rawContext;
+          if (rawCtx && rawCtx.state === 'suspended') {
+            rawCtx.resume().catch(() => {});
+          }
+          if (rawCtx && typeof rawCtx.createBuffer === 'function') {
+            const buf = rawCtx.createBuffer(1, 1, 22050);
+            const src = rawCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(rawCtx.destination);
+            src.start(0);
+          }
+        } catch (e) {}
+        if (Tone.context && Tone.context.state !== 'running') {
+          Tone.start().catch(() => {});
+        }
+      }
+      document.addEventListener('WeixinJSBridgeReady', primeWebAudioUnlock, false);
+
       async function handleStartGesture() {
+        const now = performance.now();
+        if (now - lastStartGestureTime < 300) return;
+        lastStartGestureTime = now;
+        primeWebAudioUnlock();
         requestGyroPermission();
         await initAudio();
+        primeWebAudioUnlock();
         overlay.classList.add('hidden');
-        if (audioReady) showToast('AETHER MATRIX ONLINE');
+        if (audioReady) showToast('指尖电音已就绪');
       }
 
       function returnToStartOverlay() {
+        if (recorder.active) {
+          stopRecording(false);
+        }
+        if (looper.state === 'playing' || looper.state === 'overdub' || looper.state === 'recording') {
+          togglePauseLooper();
+        }
         activePointers.forEach((ptr) => {
           clearTimeout(ptr.rollTimer);
           clearInterval(ptr.rollInterval);
@@ -2707,7 +4240,7 @@
         overlay.classList.remove('hidden');
       }
 
-      // Center Pill: Tap -> Return to Start Screen | Long-Press (>380ms) -> Open Sound & Chord Studio Live
+      // Center Home Pill: Tap -> Return to Start Screen | Long-Press (>380ms) -> Open Studio Live
       let homePressTimer = null;
       let homeLongPressed = false;
       homePill.addEventListener('pointerdown', (e) => {
@@ -2729,22 +4262,57 @@
       });
       homePill.addEventListener('pointercancel', () => clearTimeout(homePressTimer));
 
+      // Center Rec Pill: Tap -> Start/Stop WAV Recording | Long-Press (>380ms, idle) -> Open Recording Vault
+      let recPressTimer = null;
+      let recLongPressed = false;
+      recPill.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        recLongPressed = false;
+        if (!recorder.active) {
+          recPressTimer = setTimeout(() => {
+            recLongPressed = true;
+            openStudio('records');
+          }, 380);
+        }
+      });
+      recPill.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        clearTimeout(recPressTimer);
+        if (recLongPressed) return;
+        if (recorder.active) {
+          stopRecording(true);
+        } else {
+          startRecording();
+        }
+      });
+      recPill.addEventListener('pointercancel', () => clearTimeout(recPressTimer));
+
+      overlay.addEventListener('touchstart', (e) => {
+        if (e.target.closest('#tutorial-open-btn, #studio-open-btn, #vault-open-btn, #wx-tip')) return;
+        primeWebAudioUnlock();
+        handleStartGesture();
+      }, { passive: true });
+
       overlay.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('#tutorial-open-btn, #studio-open-btn')) return;
+        if (e.target.closest('#tutorial-open-btn, #studio-open-btn, #vault-open-btn, #wx-tip')) return;
         e.preventDefault();
         handleStartGesture();
       });
 
-      // Mobile Safari / WeChat WebView audio unlock fallback on touchend & click
+      // Mobile Safari / WeChat WebView audio unlock fallback on touchstart, touchend & click
       function unlockMobileAudio() {
         if (typeof Tone === 'undefined') return;
         if (!audioReady && !overlay.classList.contains('hidden')) return;
         if (audioReady && Tone.context.state !== 'running') {
-          Tone.start().catch(() => {});
+          primeWebAudioUnlock();
         }
       }
+      window.addEventListener('touchstart', unlockMobileAudio, { passive: true });
       window.addEventListener('touchend', unlockMobileAudio, { passive: true });
       window.addEventListener('click', unlockMobileAudio, { passive: true });
+      updateDockUI();
 
       // Responsive Canvas Resize
       function resizeCanvas() {
@@ -2913,7 +4481,9 @@
         // 2. MIDDLE ZONE: 6-Lane Polyphonic Chord Glide Matrix
         const chords = getChords();
         const laneW = width / 6;
-        const activeChord = currentChordIndex >= 0 ? currentChordIndex : latchedChordIndex;
+        const activeChord = currentChordIndex >= 0
+          ? currentChordIndex
+          : (latchedChordIndex >= 0 ? latchedChordIndex : looperChordIndex);
 
         for (let i = 0; i < 6; i++) {
           padFlashes.mid[i] = Math.max(0, padFlashes.mid[i] - 0.045);
@@ -3053,7 +4623,7 @@
           ctx.font = '900 13px Orbitron, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(pad.label, x + w * 0.5, y + h * 0.5);
+          ctx.fillText(pad.label, x + w * 0.5, y + h * 0.43);
         }
         ctx.globalAlpha = 1;
 
@@ -3080,6 +4650,22 @@
         ctx.lineWidth = 2;
         ctx.globalAlpha = 1;
         ctx.stroke();
+
+        // 4-Bar Event Looper Progress Playhead along Mid Divider
+        if (looper.state !== 'idle') {
+          const progW = width * ((looper.visualStep + 1) / 64);
+          const loopColor = looper.state === 'recording' ? '#ff3355'
+            : (looper.state === 'overdub' ? '#ff9900' : theme.topJudge);
+          ctx.fillStyle = loopColor;
+          ctx.globalAlpha = looper.state === 'paused' ? 0.35 : 0.92;
+          ctx.fillRect(0, midH - 3, progW, 3);
+          ctx.fillStyle = theme.textMain;
+          ctx.globalAlpha = 0.45;
+          for (let b = 1; b < 4; b++) {
+            ctx.fillRect(width * (b / 4) - 0.5, midH - 5, 1, 5);
+          }
+          ctx.globalAlpha = 1;
+        }
 
         // Combo Display (Subtle Center Watermark)
         if (comboCounter > 1) {

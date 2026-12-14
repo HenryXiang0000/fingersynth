@@ -1,7 +1,7 @@
 {
-  "name": "AETHER // Rhythm Synth & Drum Matrix",
-  "short_name": "AETHER Synth",
-  "description": "Mobile-first touch chord glide synthesizer, cymbal/drum matrix, and curved gyroscope instrument.",
+  "name": "指尖电音 · FingerSynth",
+  "short_name": "指尖电音",
+  "description": "手机划屏电子乐器：三区触控和弦滑奏、4小节循环叠录、节奏琶音、场景灵感包与无损 WAV 录音导出。",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
